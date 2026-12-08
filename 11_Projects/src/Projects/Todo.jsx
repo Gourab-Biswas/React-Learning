@@ -4,9 +4,16 @@ import "./Todo.css"
 
 const Todo = () => {
   const [inputText, setInputText] = useState({id:"",content:"",checked:false});
-  const [task, setTask] = useState([]);
-  const [dateTime, setDateTime] = useState("");
 
+  const [task, setTask] = useState(()=>{
+    const rawlocaldata = localStorage.getItem('ReactTodo')
+    if(!rawlocaldata){
+      return []
+    } 
+    return JSON.parse(rawlocaldata)
+  });
+
+  const [dateTime, setDateTime] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!inputText.content) return;
@@ -20,6 +27,9 @@ const Todo = () => {
     setTask((prev) => [...prev, {id:inputText.id,content:inputText.content,checked:inputText.checked}]);
     setInputText({id:"",content:"",checked:false});
   };
+  localStorage.setItem("ReactTodo",JSON.stringify(task))
+
+  
 
   const handleDeleteBtn = (value)=>{
     console.log(value);
