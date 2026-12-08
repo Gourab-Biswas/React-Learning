@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import DateAndTime from "../componants/Date&Time";
 
 const Todo = () => {
   const [inputText, setInputText] = useState("");
@@ -16,24 +17,13 @@ const Todo = () => {
     setInputText("");
   };
 
-  useEffect(() => {
-    const id=setInterval(() => {
-      const now = new Date();
-      const dateString = now.toLocaleDateString();
-      const timeString = now.toLocaleTimeString();
-      setDateTime(`${dateString} -- ${timeString}`);
-    }, 1000);
 
-    return () => {
-      clearInterval(id)
-    }
-  }, []);
 
   return (
     <div className="todo">
       <h1>TODO APP</h1>
       <div className="timedate">
-        <p>{dateTime}</p>
+      <DateAndTime dateTime={dateTime} setDateTime={setDateTime}/>
       </div>
       <form onSubmit={handleSubmit}>
         <input
