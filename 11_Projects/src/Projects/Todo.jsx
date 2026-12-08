@@ -1,5 +1,6 @@
 import {useState } from "react";
 import DateAndTime from "../componants/Date&Time";
+import "./Todo.css"
 
 const Todo = () => {
   const [inputText, setInputText] = useState({});

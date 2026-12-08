@@ -1,0 +1,318 @@
+/* ==========================================================
+   Todo.css  -  complete styles for the React Todo component
+   Fonts: Bricolage Grotesque (heading) + Figtree (everything else)
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap");
+
+/* ---------- Colors and sizes in one place ---------- */
+:root {
+  --bg: #26254d;          /* page background (deep indigo) */
+  --paper: #fbfaff;       /* the todo card */
+  --line: #e7e5f3;        /* thin dividers and input border */
+  --text: #25244a;        /* main text */
+  --muted: #6b698f;       /* date, finished tasks, empty message */
+  --accent: #f2b544;      /* Submit button (amber) */
+  --accent-hover: #e8a62b;
+  --ring: rgba(242, 181, 68, 0.45); /* focus glow */
+  --done: #1f9d7a;        /* finished-task check circle */
+
+  --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Basic reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: block;          /* cancels the default Vite "display:flex" on body */
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Card ---------- */
+.todo {
+  max-width: 560px;
+  margin: 32px auto;
+  padding: 36px 32px 24px;
+  background: var(--paper);
+  border-radius: 22px;
+  text-align: left;
+  box-shadow: 0 30px 60px -24px rgba(8, 7, 30, 0.6);
+}
+
+/* ---------- Heading and date/time ---------- */
+.heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.timedate {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums; /* numbers keep the same width while the clock ticks */
+}
+
+/* Whatever tag DateAndTime uses (h2, p, span...) should look quiet */
+.timedate h1,
+.timedate h2,
+.timedate h3,
+.timedate h4,
+.timedate p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Form ---------- */
+.todo form {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.inputField {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 1rem;         /* 16px stops iPhones from zooming on focus */
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputField::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.inputField:focus {
+  outline: none;
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.submitBtn {
+  padding: 0 24px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.submitBtn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+}
+
+/* ---------- Task list ---------- */
+.items {
+  margin-top: 28px;
+}
+
+.items ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*! Message shown when there are no tasks (the <ul> is empty) */
+.items ul:empty::before {
+  content: "No tasks yet. Type one above and press Submit.";
+  display: block;
+  padding: 28px 0 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* One row = one task */
+.list {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 2px;
+  border-top: 1px solid var(--line);
+  animation: taskIn 0.25s ease-out;
+}
+
+.list:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+@keyframes taskIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/** Round checkbox drawn before the text */
+.list::before {
+  content: "";
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #c9c6e3;
+  border-radius: 50%;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 70%;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* When the row contains a finished task, fill the circle and show a tick */
+.list:has(.yesmark)::before {
+  border-color: var(--done);
+  background-color: var(--done);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+/* Task text */
+.nomark,
+.yesmark {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: transparent;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+.nomark {
+  color: var(--text);
+}
+
+.yesmark {
+  color: var(--muted);
+  text-decoration-color: var(--muted);
+}
+
+/* ---------- Mark / Delete buttons ---------- */
+.btns {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.markBtn,
+.deleteBtn {
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c);
+  background: var(--c-soft);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.markBtn {
+  --c: #14795c;
+  --c-soft: #e3f5ee;
+}
+
+.deleteBtn {
+  --c: #c2334b;
+  --c-soft: #fce8ec;
+}
+
+.markBtn:hover,
+.deleteBtn:hover {
+  background: var(--c);
+  color: #fff;
+}
+
+/* ---------- Keyboard focus (Tab key) ---------- */
+.submitBtn:focus-visible,
+.markBtn:focus-visible,
+.deleteBtn:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 520px) {
+  body {
+    padding: 12px;
+  }
+
+  .todo {
+    margin: 12px auto;
+    padding: 26px 18px 18px;
+    border-radius: 18px;
+  }
+
+  .heading {
+    font-size: 2rem;
+  }
+
+  .submitBtn {
+    padding: 0 18px;
+  }
+
+  /* Put the buttons on their own line under the task text */
+  .list {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .nomark,
+  .yesmark {
+    flex: 1 1 0;
+  }
+
+  .btns {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 36px; /* lines up with the task text */
+  }
+}
+
+/* ---------- Respect "reduce motion" setting ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .todo *,
+  .todo *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
