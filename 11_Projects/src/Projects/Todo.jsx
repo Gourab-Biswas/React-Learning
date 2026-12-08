@@ -1,57 +1,72 @@
-import React, { useEffect, useState } from "react";
+import {useState } from "react";
 import DateAndTime from "../componants/Date&Time";
 
 const Todo = () => {
-  const [inputText, setInputText] = useState("");
+  const [inputText, setInputText] = useState({});
   const [task, setTask] = useState([]);
   const [dateTime, setDateTime] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!inputText) return;
-    if (task.includes(inputText)) {
-      setInputText("");
-      return;
+    if (!inputText.content) return;
+    const isSameValue = task.find((curE)=>{
+      return curE.content === inputText.content
+    })
+    if(isSameValue){
+      setInputText({id:"",content:"",checked:false});
+      return
     }
-    setTask((prev) => [...prev, inputText]);
-    setInputText("");
+    setTask((prev) => [...prev, {id:inputText.id,content:inputText.content,checked:inputText.checked}]);
+    setInputText({id:"",content:"",checked:false});
   };
 
   const handleDeleteBtn = (value)=>{
     console.log(value);
     const tempTask = task.filter((curElem)=>{
-      return curElem !== value
+      return curElem.content !== value
     })
     setTask(tempTask)
-    
+  }
+
+  const handleMarkBtn =(value)=>{
+    const markedValue = task.map((curEle)=>{
+      if(curEle.content === value){
+        return {...curEle,checked:!curEle.checked}
+      }else{
+        return curEle
+      }
+    })
+    setTask(markedValue)
   }
 
   return (
     <div className="todo">
-      <h1>TODO APP</h1>
+      <h1 className="heading">TODO APP</h1>
       <div className="timedate">
         <DateAndTime dateTime={dateTime} setDateTime={setDateTime} />
       </div>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
-          className=""
-          value={inputText}
-          onChange={(e) => setInputText(e.target.value)}
+          className="inputField"
+          value={inputText.content}
+          onChange={(e) => setInputText({id:e.target.value,content:e.target.value,checked:false})}
         />
-        <button>Submit</button>
+        <button className="submitBtn">Submit</button>
       </form>
 
       <div className="items">
         <ul>
-          {task.map((currElem, idx) => {
+          {task.map((currElem) => {
             return (
-              <li key={idx} className="list">
-                <span>{currElem}</span>
+              <li key={currElem.id} className="list">
+                <span className={currElem.checked?"yesmark":"nomark"}>{currElem.content}</span>
                 <div className="btns">
-                  <button>Mark</button>
-                  <button onClick={()=>{
-                    handleDeleteBtn(currElem)
+                  <button className="markBtn" onClick={()=>{
+                    handleMarkBtn(currElem.content)
+                  }}>Mark</button>
+                  <button className="deleteBtn" onClick={()=>{
+                    handleDeleteBtn(currElem.content)
                   }}>Delete</button>
                 </div>
               </li>

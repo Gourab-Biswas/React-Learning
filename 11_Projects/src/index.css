@@ -108,3 +108,10 @@ body {
     }
   }
 }
+
+.yesmark{
+  text-decoration: line-through;
+}
+.nomark{
+  text-decoration: none;
+}
