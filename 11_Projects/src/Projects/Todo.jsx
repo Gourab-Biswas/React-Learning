@@ -3,7 +3,7 @@ import DateAndTime from "../componants/Date&Time";
 import "./Todo.css"
 
 const Todo = () => {
-  const [inputText, setInputText] = useState({});
+  const [inputText, setInputText] = useState({id:"",content:"",checked:false});
   const [task, setTask] = useState([]);
   const [dateTime, setDateTime] = useState("");
 
