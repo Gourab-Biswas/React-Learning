@@ -17,13 +17,20 @@ const Todo = () => {
     setInputText("");
   };
 
-
+  const handleDeleteBtn = (value)=>{
+    console.log(value);
+    const tempTask = task.filter((curElem)=>{
+      return curElem !== value
+    })
+    setTask(tempTask)
+    
+  }
 
   return (
     <div className="todo">
       <h1>TODO APP</h1>
       <div className="timedate">
-      <DateAndTime dateTime={dateTime} setDateTime={setDateTime}/>
+        <DateAndTime dateTime={dateTime} setDateTime={setDateTime} />
       </div>
       <form onSubmit={handleSubmit}>
         <input
@@ -43,7 +50,9 @@ const Todo = () => {
                 <span>{currElem}</span>
                 <div className="btns">
                   <button>Mark</button>
-                  <button>Delete</button>
+                  <button onClick={()=>{
+                    handleDeleteBtn(currElem)
+                  }}>Delete</button>
                 </div>
               </li>
             );
