@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 
 const DateAndTime = ({dateTime,setDateTime}) => {
-      useEffect(() => {
+  useEffect(() => {
     const id=setInterval(() => {
       const now = new Date();
       const dateString = now.toLocaleDateString();
