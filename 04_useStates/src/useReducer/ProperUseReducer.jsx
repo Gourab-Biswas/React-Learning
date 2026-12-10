@@ -3,7 +3,8 @@ import Usereducer from './Usereducer'
 
 const ProperUseReducer = () => {
     const initialValue = {
-        count:0
+        count:0,
+        age:20
     }
 
     const reducer=(state,action)=>{
@@ -17,6 +18,7 @@ const ProperUseReducer = () => {
             case "RST":
                 return {...state,count:0}
             default:
+                return state
                 break;
         }
     }
@@ -27,6 +29,7 @@ const ProperUseReducer = () => {
   return (
     <div>
         <h1>{state.count}</h1>
+        <p>my age is: {state.age}</p>
         <button onClick={()=>dispatch({type:"INC"})}>Increment</button>
         <br />
         <button onClick={()=>dispatch({type:"DEC"})}>Decrement</button>
