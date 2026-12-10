@@ -19,32 +19,48 @@
 // export default App
 
 
-import React, { useState } from 'react'
+// import React, { useState } from 'react'
+
+// const App = () => {
+//   const [isLogedIn, setIsLogedIn] = useState(true)
+//   const [user, setuser] = useState('')
+//   return (
+//     <div>
+//       {/* <p>{isLogedIn ? "You Are Loged In" : ""}</p> */}
+//       {isLogedIn && <p>You Are Loged In</p> }
+      
+//       <p>{user ? `hello ${user}`:"Plese LogIn"}</p>
+//       <button
+//       onClick={()=>{
+//         setIsLogedIn(!isLogedIn)
+//       }}
+//       >Toggol Login state</button>
+//       <button
+//       onClick={()=>{
+//         setuser("Gourab")
+//       }}
+//       >set User</button>
+//       <button
+//       onClick={()=>{
+//         setuser("")
+//       }}
+//       >clear User</button>
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+import React from 'react'
+import Memos from './MEMO/Memos'
+import UsesMemos from './USEMEMO/UsesMemos'
 
 const App = () => {
-  const [isLogedIn, setIsLogedIn] = useState(true)
-  const [user, setuser] = useState('')
   return (
     <div>
-      {/* <p>{isLogedIn ? "You Are Loged In" : ""}</p> */}
-      {isLogedIn && <p>You Are Loged In</p> }
-      
-      <p>{user ? `hello ${user}`:"Plese LogIn"}</p>
-      <button
-      onClick={()=>{
-        setIsLogedIn(!isLogedIn)
-      }}
-      >Toggol Login state</button>
-      <button
-      onClick={()=>{
-        setuser("Gourab")
-      }}
-      >set User</button>
-      <button
-      onClick={()=>{
-        setuser("")
-      }}
-      >clear User</button>
+      <Memos/>
+      {/* <UsesMemos/> */}
     </div>
   )
 }
