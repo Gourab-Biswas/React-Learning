@@ -5,9 +5,6 @@ const Useref = () => {
 
     const username = useRef(null)
     
-    
-    
-    
     return (
         <div>
       <form onSubmit={(e)=>{

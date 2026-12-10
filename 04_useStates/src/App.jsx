@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import Usereducer from './useReducer/Usereducer'
+import ProperUseReducer from './useReducer/ProperUseReducer'
 
 const App = () => {
 
@@ -22,11 +24,13 @@ let btnhandler = () =>{
 
 
   return (
-    <div>
-      <h1>{num} </h1>
-      {/* <h1>{arr}</h1> */}
-      <button onClick={btnhandler}>increase</button>
-    </div>
+    // <div>
+    //   <h1>{num} </h1>
+    //   {/* <h1>{arr}</h1> */}
+    //   <button onClick={btnhandler}>increase</button>
+    // </div>
+    // <Usereducer/>
+    <ProperUseReducer/>
   )
 }
 
