@@ -36,6 +36,7 @@ const Forms = ({ data, setData }) => {
         name="title"
         value={addData.title}
         onChange={handleInput}
+        placeholder="Enter Heading"
       />
       <textarea
         name="body"
@@ -43,6 +44,7 @@ const Forms = ({ data, setData }) => {
         cols="30"
         rows="6"
         value={addData.body}
+        placeholder="Enter Your Data"
         onChange={handleInput}
       ></textarea>
       <button>Submit</button>
