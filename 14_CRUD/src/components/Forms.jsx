@@ -1,11 +1,15 @@
-import React, { useState } from "react";
-import { postPost } from "../services/GetApiData";
+import React, { useEffect, useState } from "react";
+import { editPost, postPost } from "../services/GetApiData";
 
-const Forms = ({ data, setData }) => {
+const Forms = ({ data, setData, editData, setEditData }) => {
   const [addData, setAddData] = useState({
     title: "",
     body: "",
   });
+
+  
+
+  let isEmpty = Object.keys(editData).length === 0;
 
   const handleInput = (e) => {
     const { name, value } = e.target;
@@ -17,18 +21,50 @@ const Forms = ({ data, setData }) => {
 
     if (res.status === 201) {
       setData([...data, res.data]);
-     
+      setAddData({
+        title: "",
+        body: "",
+      });
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    addDataToApi();
-     setAddData({
+  const editDataToApi = async () =>{
+      const res = await editPost(editData.id,addData)
+      console.log(res);
+
+
+      setData((prev)=>{
+        return prev.map((curElem)=>{
+          return curElem.id === res.data.id ? res.data : curElem
+        })
+      })
+
+      setAddData({
         title: "",
         body: "",
-      })
+      });
+
+      setEditData({})
+
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if(isEmpty){
+      addDataToApi();
+    }else{
+      editDataToApi()
+    }
   };
+
+  useEffect(() => {
+    editData &&
+      setAddData({
+        title: editData.title || "",
+        body: editData.body || "",
+      });
+  }, [editData]);
+
   return (
     <form className="form" onSubmit={handleSubmit}>
       <input
@@ -47,7 +83,7 @@ const Forms = ({ data, setData }) => {
         placeholder="Enter Your Data"
         onChange={handleInput}
       ></textarea>
-      <button>Submit</button>
+      <button>{isEmpty ? "Add" : "Edit"}</button>
     </form>
   );
 };
