@@ -56,13 +56,15 @@ import React from 'react'
 import Memos from './MEMO/Memos'
 import UsesMemos from './USEMEMO/UsesMemos'
 import UseCallbackLearn from './USECALLBACK/UseCallbackLearn'
+import ResponsiveContact from './Pages/ResponsiveContact'
 
 const App = () => {
   return (
     <div>
       {/* <Memos/> */}
       {/* <UsesMemos/> */}
-      <UseCallbackLearn/>
+      {/* <UseCallbackLearn/> */}
+      <ResponsiveContact/>
     </div>
   )
 }
