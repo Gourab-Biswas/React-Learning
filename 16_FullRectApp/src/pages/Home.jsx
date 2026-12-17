@@ -1,8 +1,10 @@
 import React from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
+import About from "./About";
 
 const Home = () => {
   return (
+    <>
     <main>
       <div className="container grid">
         <div className="hero-content">
@@ -24,6 +26,8 @@ const Home = () => {
         </div>
       </div>
     </main>
+    <About/>
+     </>
   );
 };
 
