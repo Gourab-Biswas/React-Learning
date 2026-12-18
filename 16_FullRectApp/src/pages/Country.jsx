@@ -98,7 +98,7 @@ if(isPending){
                     <p><span>Capital:</span> {curElem.capital}</p>
                     <p><span>Population:</span> {curElem.population}</p>
                 </div>
-                <NavLink to={`/country/${curElem.name}`}>
+                <NavLink to={`/country/${curElem.alpha2Code}`}>
                 <button className="btn">Read More <FaArrowRightLong/></button>
                 </NavLink>
               </div>

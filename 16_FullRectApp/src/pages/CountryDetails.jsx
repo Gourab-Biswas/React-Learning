@@ -8,12 +8,12 @@ const CountryDetails = () => {
   const params = useParams()
 
   const fetchData = () => {
-    fetch(`https://countries.dev/name/${params.id}`)
+    fetch(`https://countries.dev/alpha/${params.id}`)
       .then(function (response) {
         return response.json();
       })
       .then(function (data) {
-        setCountryIndiData(data[0]);
+        setCountryIndiData(data);
       });
   };
 
@@ -24,8 +24,8 @@ const CountryDetails = () => {
   }, []);
 
 
-//   console.log(params)
-//   console.log(countryIndiData);
+  console.log(params)
+  console.log(countryIndiData);
   
 
 
