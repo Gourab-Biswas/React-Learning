@@ -1,9 +1,85 @@
-import React from 'react'
+import React, { useEffect, useState, useTransition } from "react";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { NavLink } from "react-router-dom";
+import About from "./About";
 
 const Country = () => {
-  return (
-    <div>Country</div>
-  )
+const [isPending, startTransition] = useTransition();
+const [countryData, setCountryData] = useState([])
+
+  // const fetchData = () => {
+  //   fetch("https://api.restcountries.com/countries/v5?limit=100", {
+  //     headers: {
+  //       Authorization: "Bearer rc_live_4f2a6e83fd06476f951b3fa871752a67",
+  //     },
+  //   })
+  //     .then(function (response) {
+  //       return response.json();
+  //     })
+  //     .then(function (data) {
+  //       console.log(data.data.objects);
+  //     });
+  // };
+
+
+
+  const fetchData = () => {
+    fetch("https://countries.dev/countries")
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (data) {
+        setCountryData(data)
+      });
+  };
+
+
+
+  useEffect(() => {
+
+    startTransition(()=>{
+      fetchData();
+    })
+  }, []);
+
+console.log(countryData);
+
+
+if(isPending){
+  return <div className="loading"><h1>Loading...</h1></div>
 }
 
-export default Country
+
+  return (
+    <div className="country container">
+      <div></div>
+      <div className="country-cards ">
+        {
+          countryData.map((curElem,idx)=>{
+            return (
+              <div className="c-card" key={idx}>
+                <div className="flag">
+                  <img src={curElem.flags.svg} alt="flag" />
+                </div>
+                <div className="name">
+                  <h1>{curElem.name.length > 13 ? curElem.name.slice(0,13) + "..." : curElem.name}</h1>
+                </div>
+                <div className="c-details">
+                    <p><span>Population:</span> {curElem.population}</p>
+                    <p><span>Region:</span> {curElem.region}</p>
+                    <p><span>Capital:</span> {curElem.capital}</p>
+                </div>
+                <NavLink to={`/country/${curElem.name}`}>
+                <button className="btn">Read More <FaArrowRightLong/></button>
+                </NavLink>
+              </div>
+            )
+          })
+        }
+      </div>
+
+    </div>
+  )
+};
+
+export default Country;

@@ -7,6 +7,7 @@ import About from "./pages/About"
 import Contact from "./pages/Contact"
 import Country from "./pages/Country"
 import NotFound from "./pages/NotFound"
+import CountryDetails from "./pages/CountryDetails";
 
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/country" element={<Country/>}/>
+        <Route path="/country/:id" element={<CountryDetails/>}/>
         <Route path="/contact" element={<Contact/>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>

@@ -1,5 +1,11 @@
 import axios from "axios"
 
 const api = axios.create({
-    baseURL: "abc"
+    baseURL: "https://restcountries.com/v3.1"
 })
+
+export const getCountryApiData = ()=>{
+    return api.get("/all?fields=name,population,region,capital,flags")
+}
+
+
