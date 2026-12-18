@@ -15,6 +15,8 @@ body {
   background-color: #000;
   font-family: "Poppins", sans-serif;
   font-size: 62.5%;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
 }
 
 a {
@@ -30,8 +32,18 @@ a {
   display: grid;
 }
 
-.active {
-  text-decoration: underline;
+.active{
+  position: relative;
+}
+
+.active::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background-color: white;
   color: white;
 }
 
@@ -172,7 +184,7 @@ main {
 .card {
   background: linear-gradient(135deg, #17151a, hsl(264, 19%, 2%));
   border: 1px solid hsl(270, 8%, 24%);
-  border-radius: 35px 10px;
+  border-radius: 35px 5px;
   padding: 28px 26px;
   min-height: 180px;
   transition: all 0.3s ease;
@@ -230,5 +242,100 @@ main {
   .card {
     padding: 25px 22px;
     border-radius: 25px;
+  }
+}
+
+
+
+/*! Footer Section */
+
+footer{
+  background-color: hsl(0, 0%, 10%);
+  padding: 1rem 0;
+  /* height: 7rem; */
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  
+  & .container{
+    height: 7rem;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+  }
+
+  & .copy{
+    padding: 1rem 0;
+    display: flex;
+    align-items: center;
+
+    & p{
+      font-size: 1.3rem;
+    }
+  }
+
+  & .hr{
+    width: 89%;
+    /* height: 0px; */
+    border-top: .1px solid #99949f;
+    background-color: #99949f;
+  }
+}
+
+.footer-card{
+  /* text-align: center; */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+
+
+  & .f-content{
+    & h2{
+      font-size: 1.5rem;
+    }
+    & h3{
+      font-size: 1rem;
+      font-weight: 400;
+      color: #99949f;
+    }
+  }
+}
+
+
+
+/*! contact section */
+
+input,textarea{
+  display: block;
+  background-color: #000;
+  color: white;
+  border: 1px solid white;
+  padding: 1rem;
+  font-size: 2rem;
+  padding: 1rem 2rem;
+}
+
+.contact{
+  width: 100%;
+  & .container{
+    /* background-color: red; */
+    & h1{
+      text-align: center;
+      font-size: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+
+    }
+
+    & form{
+      /* background-color: blue; */
+      display: flex;
+      flex-direction: column;
+      width: 50%;
+      margin: 0 auto;
+      gap: 3rem;
+      padding-bottom: 3rem;
+    }
   }
 }
