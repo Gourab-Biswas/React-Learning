@@ -24,7 +24,8 @@ const CountryDetails = () => {
   }, []);
 
 
-  console.log(countryIndiData);
+//   console.log(params)
+//   console.log(countryIndiData);
   
 
 

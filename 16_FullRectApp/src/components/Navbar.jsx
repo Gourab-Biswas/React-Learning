@@ -1,5 +1,5 @@
 import React from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
 const Navbar = () => {
   return (
@@ -7,7 +7,9 @@ const Navbar = () => {
     <header>
       <div className="container grid header-grid">
         <div className="logo">
+          <Link to={"/"}>
           <h1>WorldAtlas</h1>
+          </Link>
         </div>
         <nav>
           <ul>

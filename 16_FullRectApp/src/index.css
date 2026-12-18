@@ -28,7 +28,7 @@ a {
 }
 
 .container {
-  width: 70%;
+  width: 75%;
   margin: 0 auto;
 }
 .grid {
@@ -408,6 +408,31 @@ textarea {
   }
 }
 
+.searchAndFilter{
+  height: 10rem;
+  /* background-color: red; */
+  display: flex;
+  align-items: center;
+
+  & .s-f{
+    display: flex ;
+    gap: 5rem;
+
+    & input{
+      border: 1px solid #99949f;
+    }
+    
+    & #continent{
+      border: 1px solid #99949f;
+      background-color: black;
+      color: white;
+      width: 15rem;
+    }
+  }
+}
+
+
+
 /*! country detailss */
 
 .country-details {
@@ -458,9 +483,6 @@ textarea {
         font-size: 2rem;
         text-transform: capitalize;
         color: #99949f;
-
-        & span{
-        }
       }
     }
   }

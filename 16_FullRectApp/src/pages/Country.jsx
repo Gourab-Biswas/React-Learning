@@ -2,10 +2,13 @@ import React, { useEffect, useState, useTransition } from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { NavLink } from "react-router-dom";
 import About from "./About";
+import SearchFilter from "../components/SearchFilter";
 
 const Country = () => {
 const [isPending, startTransition] = useTransition();
 const [countryData, setCountryData] = useState([])
+const [search, setSearch] = useState('')
+const [filter, setFilter] = useState("all")
 
   // const fetchData = () => {
   //   fetch("https://api.restcountries.com/countries/v5?limit=100", {
@@ -42,7 +45,31 @@ const [countryData, setCountryData] = useState([])
     })
   }, []);
 
-console.log(countryData);
+// console.log(countryData);
+
+
+const doSearch = (curElem)=>{
+  if(search){
+    return curElem.name.toLowerCase().includes(search.toLowerCase())
+  }else{
+    return curElem
+  }
+}
+
+const doFilter=(curElem)=>{
+  console.log(curElem);
+  
+  if(filter == "all"){
+    return curElem
+  } 
+  return curElem.region.toLowerCase() === filter
+}
+
+
+
+
+const updatedData = countryData.filter((curElem)=>doSearch(curElem) && doFilter(curElem))
+
 
 
 if(isPending){
@@ -52,10 +79,12 @@ if(isPending){
 
   return (
     <div className="country container">
-      <div></div>
+      <div className="searchAndFilter">
+        <SearchFilter search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} />
+      </div>
       <div className="country-cards ">
         {
-          countryData.map((curElem,idx)=>{
+          updatedData.map((curElem,idx)=>{
             return (
               <div className="c-card" key={idx}>
                 <div className="flag">
@@ -65,9 +94,9 @@ if(isPending){
                   <h1>{curElem.name.length > 13 ? curElem.name.slice(0,13) + "..." : curElem.name}</h1>
                 </div>
                 <div className="c-details">
-                    <p><span>Population:</span> {curElem.population}</p>
                     <p><span>Region:</span> {curElem.region}</p>
                     <p><span>Capital:</span> {curElem.capital}</p>
+                    <p><span>Population:</span> {curElem.population}</p>
                 </div>
                 <NavLink to={`/country/${curElem.name}`}>
                 <button className="btn">Read More <FaArrowRightLong/></button>

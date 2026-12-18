@@ -1,6 +1,7 @@
 import React from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
 import About from "./About";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
@@ -14,9 +15,11 @@ const Home = () => {
             search, <br /> and filter through countries to find the details you
             need
           </p>
+          <Link to={"/country"}>
           <button className="btn">
             Start Exploring <FaArrowRightLong />
           </button>
+          </Link>
         </div>
         <div className="hero-image">
           <img
