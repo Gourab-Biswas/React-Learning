@@ -11,7 +11,8 @@
 html,
 body {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   background-color: #000;
   font-family: "Poppins", sans-serif;
   font-size: 62.5%;
@@ -80,6 +81,7 @@ header {
   height: 7rem;
   align-items: center;
   padding: 1rem;
+  position: relative;
   /* background-color: red; */
 
   & .logo h1 {
@@ -104,6 +106,11 @@ header {
       }
     }
   }
+}
+
+.ham-btn {
+  width: fit-content;
+  display: none;
 }
 
 /*! hOME pAGE */
@@ -212,39 +219,12 @@ main {
   color: #99949f;
 }
 
-/* Responsive Design */
-@media (max-width: 900px) {
-  .card-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .about {
-    padding: 25px 0 40px;
-  }
-
-  .heading-title h1 {
-    font-size: 23px;
-  }
-
-  .card-container {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .card {
-    padding: 25px 22px;
-    border-radius: 25px;
-  }
-}
-
 /*! Footer Section */
 
 footer {
   background-color: hsl(0, 0%, 10%);
   padding: 1rem 0;
-  /* height: 7rem; */
+
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -268,14 +248,13 @@ footer {
 
   & .hr {
     width: 89%;
-    /* height: 0px; */
+
     border-top: 0.1px solid #99949f;
     background-color: #99949f;
   }
 }
 
 .footer-card {
-  /* text-align: center; */
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -308,7 +287,6 @@ textarea {
 .contact {
   width: 100%;
   & .container {
-    /* background-color: red; */
     & h1 {
       text-align: center;
       font-size: 3rem;
@@ -317,7 +295,6 @@ textarea {
     }
 
     & form {
-      /* background-color: blue; */
       display: flex;
       flex-direction: column;
       width: 50%;
@@ -330,38 +307,11 @@ textarea {
 
 /*! country sections */
 
-/* .country{
-}
-
-.country-cards{
-  background-color: rgb(133, 89, 89);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  padding: 3rem 0;
-
-  & .c-card{
-    border: 2px solid;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    & .flag{
-      width: 60%;
-      & img{
-        width: 100%;
-      }
-    }
-  }
-} */
-
 .country-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   padding: 3rem 0;
-  /* background-color: #99949f; */
 
   .c-card {
     border: 1px solid #99949f;
@@ -369,7 +319,7 @@ textarea {
     border-radius: 1rem;
     display: flex;
     flex-direction: column;
-    /* align-items: center; */
+
     justify-content: center;
     gap: 2rem;
     background-image: linear-gradient(
@@ -408,25 +358,25 @@ textarea {
   }
 }
 
-.searchAndFilter{
+.searchAndFilter {
   height: 10rem;
-  /* background-color: red; */
+
   display: flex;
   align-items: center;
 
-  & .s-f{
-    display: flex ;
-    /* gap: 5rem; */
-    /* align-items: center; */
+  & .s-f {
+    display: flex;
+
     justify-content: space-between;
     width: 100%;
 
+    flex-wrap: wrap;
 
-    & input{
+    & input {
       border: 1px solid #99949f;
     }
-    
-    & #continent{
+
+    & #continent {
       border: 1px solid #99949f;
       background-color: black;
       color: white;
@@ -435,7 +385,10 @@ textarea {
   }
 }
 
-
+.asds {
+  display: flex;
+  gap: 2rem;
+}
 
 /*! country detailss */
 
@@ -447,47 +400,243 @@ textarea {
   position: relative;
 
   & a {
-        position: absolute;
-        bottom: 10%;
-        right: 10%;
-        text-decoration: none;
-      }
-  
-  & .container{
+    position: absolute;
+    bottom: 10%;
+    right: 10%;
+    text-decoration: none;
+  }
+
+  & .container {
     padding: 5rem;
     margin-left: 0;
     grid-template-columns: 1fr 1fr;
-    /* background-color: blue; */
+
     height: 72vh;
 
-    & .flagImg{
-      /* background-color: red; */
-      width:100%;
+    & .flagImg {
+      width: 100%;
       border-right: 2px solid white;
       display: flex;
       align-items: center;
       justify-content: center;
-      
-      & img{
+
+      & img {
         border: 1px solid white;
         width: 50%;
-        /* aspect-ratio: 1; */
+
         height: auto;
-        /* margin: 0 auto; */
       }
     }
 
-    & .country-content{
+    & .country-content {
       padding: 3rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
 
-      & p{
+      & p {
         font-size: 2rem;
         text-transform: capitalize;
         color: #99949f;
       }
+    }
+  }
+}
+
+/*! Responsive Design */
+
+@media (max-width: 1100px) {
+  .country-cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 998px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ham-btn {
+    display: inline-block;
+    justify-self: end;
+  }
+
+  .menu-web {
+    display: none;
+  }
+
+  .menu-mob {
+    position: absolute;
+    top: 7rem;
+    right: 0;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border-radius: 1rem;
+    width: 30%;
+
+    padding: 1rem;
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem !important;
+      align-items: center;
+      width: 100%;
+    }
+  }
+
+  .country-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .c-card {
+    padding: 2rem;
+  }
+
+  /*! home */
+
+  main .container {
+    grid-template-columns: 1fr;
+
+    & .hero-content {
+      order: 2;
+      text-align: center;
+
+      & h1 {
+        font-size: 2.8rem;
+        line-height: normal;
+      }
+
+      & a {
+        display: grid;
+        place-items: center;
+      }
+    }
+
+    & .hero-image {
+      order: 1;
+      text-align: center;
+
+      & img {
+        width: 20rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding: 25px 0 40px;
+  }
+
+  .heading-title h1 {
+    font-size: 23px;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card {
+    padding: 25px 22px;
+    border-radius: 25px;
+  }
+  .country-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 100%;
+    margin: 0;
+  }
+
+  /*! abouts */
+
+  .about {
+    & .container {
+      & .heading-title {
+        & h1 {
+          font-size: 2.1rem;
+        }
+      }
+
+      & .card-container {
+        /* background-color: red; */
+        padding-inline: 1rem;
+      }
+    }
+  }
+
+  /*! footers */
+
+  footer {
+    & .container {
+      grid-template-columns: 1fr;
+      height: auto;
+      gap: 1rem;
+      justify-items: start;
+      position: relative;
+      width: 30%;
+
+      & .footer-card {
+        padding: 0.1rem 0;
+      }
+    }
+  }
+
+  .contact .container form {
+    width: 90%;
+  }
+
+  .country {
+    width: 90%;
+    margin: auto;
+    & .searchAndFilter {
+      height: auto;
+      padding: 2rem 0;
+
+      & .s-f {
+        flex-direction: column;
+        gap: 1rem;
+
+        & .asds {
+          margin: auto;
+        }
+
+        & button {
+          /* background-color: r; */
+          width: fit-content;
+          padding: 0.1rem 3rem;
+        }
+
+        & #continent {
+          /* background-color: red; */
+          margin: auto;
+          height: 3rem;
+          width: 70%;
+        }
+      }
+    }
+
+    & .country-cards {
+      padding-inline: 5rem;
+    }
+  }
+
+  .country-details {
+    height: auto;
+
+    & .container {
+      padding: 0;
+      grid-template-columns: 1fr;
+
+      & .flagImg {
+        border: none;
+      }
+    }
+    & a {
+      bottom: 5%;
+      right: 5%;
     }
   }
 }

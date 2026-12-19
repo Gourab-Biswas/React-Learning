@@ -20,10 +20,12 @@ const SearchFilter = ({search,setSearch,filter,setFilter,countryData,setCountryD
         setSearch(e.target.value)
       }}/>
 
+<div className="asds">
 
   <button className="btn" onClick={()=>handleSort("asc")}>Asc</button>
       <button className="btn" onClick={()=>handleSort("dec")}>Dec</button>
 
+</div>
       <select name="continent" id="continent" value={filter} onChange={(e)=>{
         setFilter(e.target.value)
       }}>
