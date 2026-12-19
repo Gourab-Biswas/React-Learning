@@ -416,7 +416,11 @@ textarea {
 
   & .s-f{
     display: flex ;
-    gap: 5rem;
+    /* gap: 5rem; */
+    /* align-items: center; */
+    justify-content: space-between;
+    width: 100%;
+
 
     & input{
       border: 1px solid #99949f;

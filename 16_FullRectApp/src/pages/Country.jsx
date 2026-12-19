@@ -80,7 +80,7 @@ if(isPending){
   return (
     <div className="country container">
       <div className="searchAndFilter">
-        <SearchFilter search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} />
+        <SearchFilter search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} countryData={countryData} setCountryData={setCountryData} />
       </div>
       <div className="country-cards ">
         {
