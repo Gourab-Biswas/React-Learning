@@ -10,8 +10,10 @@ const Api = () => {
   const { data } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchData,
-    gcTime:100,
+    // gcTime:100,
     // staleTime:5000,
+    // refetchInterval:1000,
+    // refetchIntervalInBackground:true
   });
 
   data && console.log(data);
