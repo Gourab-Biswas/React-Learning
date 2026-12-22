@@ -1,21 +1,12 @@
 import React, { useState } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { deletePost, fetchData } from "../Api/GetPost";
+
 
 
 const Pagination = () => {
 
-    const [pageNO, setPageNO] = useState(0)
-
-  const fetchData = async (startWith) => {
-    const res = await fetch(
-      `https://jsonplaceholder.typicode.com/posts?_start=${startWith}&_limit=3`,
-    );
-    const datas = await res.json();
-    return datas;
-  };
-
-
-
+  const [pageNO, setPageNO] = useState(0)
 
   const { data } = useQuery({
     queryKey: ["posts",pageNO],
@@ -24,9 +15,19 @@ const Pagination = () => {
   });
 
 
+  const queryClient = useQueryClient()
+
+const deleteMutation = useMutation({
+  mutationFn:(id)=>deletePost(id),
+  onSuccess:(data,id)=>{
+    queryClient.setQueryData(["posts",pageNO],(curElem)=>{
+      return curElem.filter((posts)=>posts.id !== id)
+    })
+  }
+})
 
 
-  data && console.log(data);
+  // data && console.log(data);
   return <div className="pagination">
     <h1>Pagination</h1>
 
@@ -38,6 +39,7 @@ const Pagination = () => {
                         <p>{curElem.id}</p>
                         <p>{curElem.title}</p>
                         <p>{curElem.body}</p>
+                        <button onClick={()=>deleteMutation.mutate(curElem.id)}>Delete</button>
                     </div>
                 )
             })

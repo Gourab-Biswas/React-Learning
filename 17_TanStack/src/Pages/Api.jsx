@@ -18,7 +18,9 @@ const Api = () => {
 
   data && console.log(data);
   return (
-    <div>Api Page</div>
+    <div>
+      <h1>Api Page</h1>
+    </div>
   )
 }
 
