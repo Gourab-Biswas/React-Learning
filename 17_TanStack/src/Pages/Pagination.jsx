@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deletePost, fetchData } from "../Api/GetPost";
+import { deletePost, fetchData, updatePost } from "../Api/GetPost";
 
 
 
@@ -11,18 +11,32 @@ const Pagination = () => {
   const { data } = useQuery({
     queryKey: ["posts",pageNO],
     queryFn:()=> fetchData(pageNO),
-    placeholderData:keepPreviousData
+    placeholderData:keepPreviousData,
   });
 
 
-  const queryClient = useQueryClient()
+const queryClient = useQueryClient()
 
 const deleteMutation = useMutation({
   mutationFn:(id)=>deletePost(id),
   onSuccess:(data,id)=>{
     queryClient.setQueryData(["posts",pageNO],(curElem)=>{
-      return curElem.filter((posts)=>posts.id !== id)
+      return curElem?.filter((posts)=>posts.id !== id)
     })
+    console.log(data);
+  }
+})
+
+const updateMutation = useMutation({
+  mutationFn:(id)=>updatePost(id),
+  onSuccess:(data,id)=>{
+    queryClient.setQueryData(["posts",pageNO],(cacheddata)=>{
+      return cacheddata?.map((curElem)=>{
+        return curElem.id == id ? {...curElem,title:data.data.title} : curElem
+      })
+    })
+    console.log(data);
+    
   }
 })
 
@@ -40,6 +54,7 @@ const deleteMutation = useMutation({
                         <p>{curElem.title}</p>
                         <p>{curElem.body}</p>
                         <button onClick={()=>deleteMutation.mutate(curElem.id)}>Delete</button>
+                        <button onClick={()=>updateMutation.mutate(curElem.id)}>Update</button>
                     </div>
                 )
             })
