@@ -26,6 +26,6 @@ export const updatePost = (id) =>{
 //! infinite scroll 
 
 export const infiniteData = async ({pageParam = 1})=>{
-    // const res = await axios.get(`https://api.github.com/users?per_page=10&page=${pageParam}`)
+    const res = await axios.get(`https://api.github.com/users?per_page=10&page=${pageParam}`)
     return res.data
 }

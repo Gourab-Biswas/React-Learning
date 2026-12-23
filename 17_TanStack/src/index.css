@@ -75,3 +75,7 @@ h1{
 .infinite{
   color: white;
 }
+.bottom {
+    min-height: 20px;
+    text-align: center;
+}
