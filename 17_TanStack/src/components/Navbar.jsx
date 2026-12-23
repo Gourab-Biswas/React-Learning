@@ -8,6 +8,7 @@ const Navbar = () => {
             <li><Link to={"/"}>Home</Link></li>
             <li><Link to={"/api"}>Api</Link></li>
             <li><Link to={"/pagi"}>pagination</Link></li>
+            <li><Link to={"/infi"}>infinite-Scroll</Link></li>
         </ul>
     </div>
   )
